@@ -144,7 +144,9 @@
       if (!ctx) return;
 
       const now = ctx.currentTime;
-      duckBriefly(950);
+      if (type === "horn" || type === "tada" || type === "meow" || type === "boing") {
+        duckBriefly(850);
+      }
 
       if (type === "pop") {
         const osc = ctx.createOscillator();
@@ -230,6 +232,7 @@
     }
 
     return {
+      preload: initBgAudio,
       startBgMusic,
       playSfx,
       setTargetVolume,
@@ -828,38 +831,41 @@
 
     let currentSlide = 0;
 
-    function renderSlide() {
+    function buildGalleryOnce() {
       if (!viewport || slides.length === 0) return;
-      const item = slides[currentSlide];
 
-      if (item.type === "photo") {
-        viewport.innerHTML = `
-          <figure class="polaroid gallery-polaroid" style="transform: rotate(${item.rotation});">
-            <div class="polaroid-tape" aria-hidden="true"></div>
-            <div class="polaroid-img-wrap">
-              <img src="${item.src}" alt="${item.alt}" style="object-position: ${item.objectPosition};" loading="lazy" />
-            </div>
-            <figcaption class="polaroid-caption">${item.caption}</figcaption>
-          </figure>
-        `;
-      } else {
-        viewport.innerHTML = `
-          <figure class="polaroid gallery-polaroid" style="transform: rotate(${item.rotation});">
-            <div class="polaroid-tape" aria-hidden="true"></div>
-            <div class="gallery-placeholder-box">
-              <span>📸</span>
-              <p>Future Memory</p>
-            </div>
-            <figcaption class="polaroid-caption">${item.caption}</figcaption>
-          </figure>
-        `;
-      }
+      viewport.innerHTML = slides
+        .map((item, i) => {
+          const activeCls = i === 0 ? " is-active" : "";
+          if (item.type === "photo") {
+            return `
+              <figure class="polaroid gallery-polaroid${activeCls}" style="transform: rotate(${item.rotation});" data-slide-idx="${i}">
+                <div class="polaroid-tape" aria-hidden="true"></div>
+                <div class="polaroid-img-wrap">
+                  <img src="${item.src}" alt="${item.alt}" style="object-position: ${item.objectPosition};" loading="eager" decoding="async" />
+                </div>
+                <figcaption class="polaroid-caption">${item.caption}</figcaption>
+              </figure>
+            `;
+          }
+          return `
+            <figure class="polaroid gallery-polaroid${activeCls}" style="transform: rotate(${item.rotation});" data-slide-idx="${i}">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <div class="gallery-placeholder-box">
+                <span>📸</span>
+                <p>Future Memory</p>
+              </div>
+              <figcaption class="polaroid-caption">${item.caption}</figcaption>
+            </figure>
+          `;
+        })
+        .join("");
 
       if (dotsWrap) {
         dotsWrap.innerHTML = slides
           .map(
             (_, i) =>
-              `<button class="gallery-dot ${i === currentSlide ? "active" : ""}" type="button" aria-label="Go to slide ${
+              `<button class="gallery-dot ${i === 0 ? "active" : ""}" type="button" aria-label="Go to slide ${
                 i + 1
               }" data-slide="${i}"></button>`
           )
@@ -871,6 +877,18 @@
             AudioEngine.playSfx("pop");
             renderSlide();
           });
+        });
+      }
+    }
+
+    function renderSlide() {
+      if (!viewport || slides.length === 0) return;
+      viewport.querySelectorAll(".gallery-polaroid").forEach((card, i) => {
+        card.classList.toggle("is-active", i === currentSlide);
+      });
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll(".gallery-dot").forEach((dot, i) => {
+          dot.classList.toggle("active", i === currentSlide);
         });
       }
     }
@@ -923,6 +941,7 @@
       });
     }
 
+    buildGalleryOnce();
     renderSlide();
   }
 
@@ -1208,10 +1227,39 @@
   }
 
   // ==========================================================================
+  // ASSET PRELOADER (Eagerly cache & decode all photos so zero render delay)
+  // ==========================================================================
+
+  function preloadAllPhotos() {
+    if (!CFG.photos) return;
+    const urls = new Set();
+    ["storyMine", "storyHers", "notePhoto", "celebrationPhoto", "finalPhoto"].forEach((key) => {
+      if (CFG.photos[key] && CFG.photos[key].src) {
+        urls.add(CFG.photos[key].src);
+      }
+    });
+    if (Array.isArray(CFG.photos.gallery)) {
+      CFG.photos.gallery.forEach((p) => {
+        if (p && p.src) urls.add(p.src);
+      });
+    }
+    urls.forEach((src) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {});
+      }
+    });
+  }
+
+  // ==========================================================================
   // BOOTSTRAP
   // ==========================================================================
 
   document.addEventListener("DOMContentLoaded", () => {
+    AudioEngine.preload();
+    preloadAllPhotos();
     initCountdown();
     initEasterEgg();
     initPage1();

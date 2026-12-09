@@ -913,6 +913,8 @@ html, body {
   height: 100%;
   object-fit: cover;
   display: block;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .polaroid-caption {
@@ -1023,10 +1025,15 @@ html, body {
 }
 
 .gallery-polaroid {
+  display: none;
   width: 100%;
   max-width: 270px;
   padding: 12px 12px 26px;
-  animation: polaroidSlideIn 0.38s ease;
+}
+
+.gallery-polaroid.is-active {
+  display: block;
+  animation: polaroidSlideIn 0.32s ease;
 }
 
 @keyframes polaroidSlideIn {
@@ -1275,6 +1282,9 @@ html, body {
   height: 100%;
   object-fit: cover;
   border-radius: 10px;
+  display: block;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .flower-corner {
@@ -1464,6 +1474,9 @@ html, body {
   height: 100%;
   object-fit: cover;
   border-radius: 10px;
+  display: block;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .question-content {

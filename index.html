@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Little World Made Just For Tanishka ❤️ | 13 December</title>
+  <meta name="description" content="A personalised birthday scrapbook & surprise for Tanishka, made with care by Lakshya." />
+  <meta name="theme-color" content="#A0342E" />
+
+  <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fullscreen Effects Canvas (Confetti & Fireworks) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Floating Hearts / Sparkles Layer -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Heart & Sparkle Pointer Trail Layer -->
+  <div id="trail-layer" aria-hidden="true"></div>
+
+  <!-- Persistent Music Mute/Unmute Control -->
+  <button
+    id="music-toggle"
+    class="music-pill"
+    type="button"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+    title="Music: Off / On"
+  >
+    <span class="music-icon" aria-hidden="true">🎵</span>
+    <span class="music-label">Music</span>
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+  </button>
+
+  <!-- Scrapbook Page Indicator -->
+  <div id="page-indicator" class="page-indicator" aria-live="polite">
+    <span id="page-indicator-text">1 / 7</span>
+  </div>
+
+  <!-- Birthday Countdown Overlay (Shown before 13 December IST) -->
+  <div id="countdown-screen" class="countdown-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="countdown-title">
+    <div class="gingham-frame countdown-card-wrap">
+      <div class="wavy-paper countdown-card">
+        <div class="countdown-doodle" aria-hidden="true">🎀 ✨ 🎂</div>
+        <p class="countdown-date-tag">13 December</p>
+        <h1 id="countdown-title" class="countdown-heading">Abhi nahi, 13 December ko aana 😜</h1>
+        <div class="countdown-grid" aria-label="Time remaining until 13 December">
+          <div class="cd-box">
+            <span id="cd-days" class="cd-num">00</span>
+            <span class="cd-lbl">Days</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-hours" class="cd-num">00</span>
+            <span class="cd-lbl">Hours</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-mins" class="cd-num">00</span>
+            <span class="cd-lbl">Mins</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-secs" class="cd-num">00</span>
+            <span class="cd-lbl">Secs</span>
+          </div>
+        </div>
+        <button id="sneak-peek-btn" class="btn-primary" type="button">
+          Okay, give me a sneak peek 👀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Scrapbook Stage -->
+  <main id="scrapbook-app" class="scrapbook-stage">
+    <div class="gingham-frame main-frame">
+      <div class="wavy-paper paper-canvas">
+        <!-- Subtle Paper Grain Overlay -->
+        <div class="paper-grain" aria-hidden="true"></div>
+
+        <!-- Cute Interactive Cat Easter Egg Sticker (5 taps) -->
+        <button
+          id="cat-easter-egg"
+          class="cat-easter-egg"
+          type="button"
+          aria-label="Cute cat sticker"
+          title="Psst..."
+        >
+          <svg viewBox="0 0 80 80" class="cat-svg-mini" aria-hidden="true">
+            <!-- Ears -->
+            <path d="M18 32 L14 10 L34 22 Z" fill="#F4A7B0" stroke="#8B6655" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M62 32 L66 10 L46 22 Z" fill="#F4A7B0" stroke="#8B6655" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M20 28 L18 15 L30 23 Z" fill="#FFFDF8"/>
+            <path d="M60 28 L62 15 L50 23 Z" fill="#FFFDF8"/>
+            <!-- Head -->
+            <ellipse cx="40" cy="44" rx="26" ry="22" fill="#FFFDF8" stroke="#8B6655" stroke-width="2.5"/>
+            <!-- Blush -->
+            <ellipse cx="24" cy="48" rx="4.5" ry="2.5" fill="#F4A7B0" opacity="0.7"/>
+            <ellipse cx="56" cy="48" rx="4.5" ry="2.5" fill="#F4A7B0" opacity="0.7"/>
+            <!-- Eyes -->
+            <circle cx="30" cy="41" r="3.2" fill="#4A352D"/>
+            <circle cx="50" cy="41" r="3.2" fill="#4A352D"/>
+            <circle cx="31" cy="39.8" r="1.1" fill="#FFFDF8"/>
+            <circle cx="51" cy="39.8" r="1.1" fill="#FFFDF8"/>
+            <!-- Nose & Smile -->
+            <polygon points="40,47 37,44 43,44" fill="#A0342E"/>
+            <path d="M35 49 Q40 53 45 49" fill="none" stroke="#8B6655" stroke-width="2" stroke-linecap="round"/>
+            <!-- Whiskers -->
+            <line x1="12" y1="44" x2="21" y2="45" stroke="#8B6655" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="12" y1="49" x2="21" y2="48" stroke="#8B6655" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="68" y1="44" x2="59" y2="45" stroke="#8B6655" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="68" y1="49" x2="59" y2="48" stroke="#8B6655" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="easter-egg-bubble" class="easter-egg-bubble hidden"></span>
+        </button>
+
+        <!-- ===============================================================
+             PAGE 1: THE OPENING SURPRISE
+             =============================================================== -->
+        <section id="page-1" class="scrapbook-page active" data-page="1" aria-label="The Opening Surprise">
+          <div class="page-inner page-1-inner">
+            <!-- Speech Bubble Banner (Inspired by Canva Page 1) -->
+            <div class="speech-banner">
+              <h1 class="banner-title">A Little Surprise!</h1>
+              <p class="banner-sub">Made especially for Tanishka 💗</p>
+            </div>
+
+            <!-- Decorative Stars -->
+            <div class="stars-cluster" aria-hidden="true">
+              <span class="star-doodle s1">✦</span>
+              <span class="star-doodle s2">✧</span>
+              <span class="star-doodle s3">✦</span>
+              <span class="star-doodle s4">✧</span>
+            </div>
+
+            <!-- Gift Box Stage -->
+            <div id="gift-stage" class="gift-stage">
+              <div class="floating-heart" aria-hidden="true">❤️</div>
+              <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="Click to open gift box">
+                <div class="gift-box" id="gift-box">
+                  <div class="gift-lid" id="gift-lid">
+                    <div class="gift-bow">
+                      <span class="bow-loop left"></span>
+                      <span class="bow-loop right"></span>
+                      <span class="bow-knot"></span>
+                    </div>
+                    <div class="lid-band"></div>
+                  </div>
+                  <div class="gift-body">
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-heart-badge">♥</div>
+                  </div>
+                </div>
+              </button>
+              <button id="click-to-open-btn" class="btn-primary pulse-soft" type="button">
+                Click To Open 🎁
+              </button>
+            </div>
+
+            <!-- Opening Intro Lines (Revealed after gift opens) -->
+            <div id="opening-lines-box" class="opening-lines-box hidden">
+              <div id="opening-lines-list" class="opening-lines-list"></div>
+              <button id="open-surprise-next-btn" class="btn-primary hidden" type="button">
+                Open Your Surprise ✨
+              </button>
+            </div>
+
+            <!-- Cute Corner Cats (Original SVG illustrations inspired by Canva Page 1) -->
+            <div class="p1-cats" aria-hidden="true">
+              <!-- Cool Cat with Sunglasses (left) -->
+              <svg class="p1-cat left" viewBox="0 0 120 110">
+                <path d="M24 44 L18 14 L46 30 Z" fill="#E8C7A5" stroke="#8B6655" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M96 44 L102 14 L74 30 Z" fill="#E8C7A5" stroke="#8B6655" stroke-width="2.5" stroke-linejoin="round"/>
+                <ellipse cx="60" cy="64" rx="38" ry="34" fill="#FFFDF8" stroke="#8B6655" stroke-width="2.5"/>
+                <path d="M30 40 Q45 28 60 36 Q75 28 90 40" fill="#D99B66" opacity="0.45"/>
+                <!-- Sunglasses -->
+                <rect x="26" y="48" width="28" height="16" rx="6" fill="#2D2422"/>
+                <rect x="66" y="48" width="28" height="16" rx="6" fill="#2D2422"/>
+                <line x1="54" y1="54" x2="66" y2="54" stroke="#2D2422" stroke-width="3"/>
+                <line x1="31" y1="53" x2="40" y2="53" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                <line x1="71" y1="53" x2="80" y2="53" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                <!-- Cute smirk -->
+                <polygon points="60,72 56,68 64,68" fill="#F4A7B0"/>
+                <path d="M53 75 Q60 80 67 75" fill="none" stroke="#8B6655" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+
+              <!-- Sweet Cat with Pink Bow (right) -->
+              <svg class="p1-cat right" viewBox="0 0 120 110">
+                <path d="M26 44 L20 14 L46 30 Z" fill="#F4C7A1" stroke="#8B6655" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M94 44 L100 14 L74 30 Z" fill="#F4C7A1" stroke="#8B6655" stroke-width="2.5" stroke-linejoin="round"/>
+                <ellipse cx="60" cy="64" rx="36" ry="33" fill="#FCEAD7" stroke="#8B6655" stroke-width="2.5"/>
+                <!-- Pink Bow on ear -->
+                <circle cx="88" cy="24" r="5" fill="#F4A7B0" stroke="#A0342E" stroke-width="1.8"/>
+                <ellipse cx="79" cy="22" rx="7" ry="5" transform="rotate(-18 79 22)" fill="#F4A7B0" stroke="#A0342E" stroke-width="1.8"/>
+                <ellipse cx="97" cy="26" rx="7" ry="5" transform="rotate(-18 97 26)" fill="#F4A7B0" stroke="#A0342E" stroke-width="1.8"/>
+                <!-- Big shiny eyes -->
+                <circle cx="45" cy="58" r="5" fill="#3D2B24"/>
+                <circle cx="75" cy="58" r="5" fill="#3D2B24"/>
+                <circle cx="46.5" cy="56" r="1.8" fill="#FFFDF8"/>
+                <circle cx="76.5" cy="56" r="1.8" fill="#FFFDF8"/>
+                <ellipse cx="35" cy="66" rx="5" ry="3" fill="#F4A7B0" opacity="0.75"/>
+                <ellipse cx="85" cy="66" rx="5" ry="3" fill="#F4A7B0" opacity="0.75"/>
+                <polygon points="60,67 57,63 63,63" fill="#A0342E"/>
+                <path d="M54 70 Q60 75 66 70" fill="none" stroke="#8B6655" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 2: A LITTLE FUN FIRST
+             =============================================================== -->
+        <section id="page-2" class="scrapbook-page" data-page="2" aria-label="A Little Fun First">
+          <div class="page-inner page-2-inner">
+            <h2 class="section-heading">Are You Ready For A Little Surprise??</h2>
+
+            <div class="warmup-buttons">
+              <button class="btn-primary warmup-btn" data-reaction="yes" type="button">
+                Yes! 🧸
+              </button>
+              <button class="btn-primary warmup-btn" data-reaction="ofcourse" type="button">
+                Of Course! ✨
+              </button>
+              <button class="btn-primary warmup-btn" data-reaction="definitely" type="button">
+                Definitely! 🌸
+              </button>
+            </div>
+
+            <!-- Original SVG Cat Reaction Stage -->
+            <div id="cat-reaction-stage" class="cat-reaction-stage">
+              <div id="cat-reaction-bubble" class="cat-reaction-bubble">
+                Tap any button, I’m waiting! 🐾
+              </div>
+              <div id="cat-reaction-art" class="cat-reaction-art">
+                <!-- Default Shy/Excited Cat SVG -->
+                <svg viewBox="0 0 150 130" class="reaction-cat-svg" aria-hidden="true">
+                  <path d="M36 52 L28 18 L60 36 Z" fill="#F4D7B8" stroke="#8B6655" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M114 52 L122 18 L90 36 Z" fill="#F4D7B8" stroke="#8B6655" stroke-width="2.5" stroke-linejoin="round"/>
+                  <ellipse cx="75" cy="76" rx="44" ry="38" fill="#FFFDF8" stroke="#8B6655" stroke-width="2.5"/>
+                  <ellipse cx="46" cy="80" rx="7" ry="4" fill="#F4A7B0" opacity="0.8"/>
+                  <ellipse cx="104" cy="80" rx="7" ry="4" fill="#F4A7B0" opacity="0.8"/>
+                  <circle cx="57" cy="70" r="5.5" fill="#3D2B24"/>
+                  <circle cx="93" cy="70" r="5.5" fill="#3D2B24"/>
+                  <circle cx="59" cy="68" r="2" fill="#FFFDF8"/>
+                  <circle cx="95" cy="68" r="2" fill="#FFFDF8"/>
+                  <polygon points="75,78 71,74 79,74" fill="#A0342E"/>
+                  <path d="M67 82 Q75 88 83 82" fill="none" stroke="#8B6655" stroke-width="2.2" stroke-linecap="round"/>
+                  <!-- Little paws -->
+                  <ellipse cx="56" cy="110" rx="10" ry="7" fill="#FFFDF8" stroke="#8B6655" stroke-width="2"/>
+                  <ellipse cx="94" cy="110" rx="10" ry="7" fill="#FFFDF8" stroke="#8B6655" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 3: OUR LITTLE STORY
+             =============================================================== -->
+        <section id="page-3" class="scrapbook-page" data-page="3" aria-label="Our Little Story">
+          <div class="page-inner page-3-inner">
+            <h2 class="section-heading small-heading">Our Little Story ❤️</h2>
+
+            <!-- Polaroid Duo Composition -->
+            <div id="story-polaroids" class="story-polaroids">
+              <figure class="polaroid story-polaroid left-card">
+                <div class="polaroid-tape" aria-hidden="true"></div>
+                <div class="polaroid-img-wrap">
+                  <img id="story-img-mine" src="assets/photos/288.jpg" alt="Lakshya" loading="eager" />
+                </div>
+                <figcaption id="story-cap-mine" class="polaroid-caption">Lakshya</figcaption>
+              </figure>
+
+              <div class="beating-heart-bridge" aria-hidden="true">
+                <span class="sparkle-mini s-left">✦</span>
+                <span class="beating-heart">❤️</span>
+                <span class="sparkle-mini s-right">✦</span>
+              </div>
+
+              <figure class="polaroid story-polaroid right-card">
+                <div class="polaroid-tape" aria-hidden="true"></div>
+                <div class="polaroid-img-wrap">
+                  <img id="story-img-hers" src="assets/photos/278.jpg" alt="Tanishka" loading="eager" />
+                </div>
+                <figcaption id="story-cap-hers" class="polaroid-caption">Tanishka</figcaption>
+              </figure>
+            </div>
+
+            <!-- Story Line Card -->
+            <div class="story-text-card">
+              <div class="story-progress-dots" id="story-dots" aria-hidden="true"></div>
+              <p id="story-line-display" class="story-line-text"></p>
+              <button id="story-next-btn" class="btn-primary btn-sm" type="button">
+                Next →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 4: A FEW MOMENTS
+             =============================================================== -->
+        <section id="page-4" class="scrapbook-page" data-page="4" aria-label="A Few Moments">
+          <div class="page-inner page-4-inner">
+            <h2 class="section-heading">A few moments that make me smile.</h2>
+
+            <div class="gallery-stage" id="gallery-stage">
+              <button id="gallery-prev" class="gallery-nav prev" type="button" aria-label="Previous photograph">
+                ‹
+              </button>
+
+              <div id="gallery-viewport" class="gallery-viewport" tabindex="0" aria-roledescription="carousel">
+                <!-- Populated dynamically from config.js -->
+              </div>
+
+              <button id="gallery-next" class="gallery-nav next" type="button" aria-label="Next photograph">
+                ›
+              </button>
+            </div>
+
+            <div id="gallery-dots" class="gallery-dots" role="tablist" aria-label="Photo slides"></div>
+            <p class="gallery-hint">Tap or swipe through the polaroids ✨</p>
+
+            <button id="to-note-btn" class="btn-primary" type="button">
+              A Little Note For You 💌
+            </button>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 5: A LITTLE NOTE FOR YOU
+             =============================================================== -->
+        <section id="page-5" class="scrapbook-page" data-page="5" aria-label="A Little Note For You">
+          <div class="page-inner page-5-inner">
+            <h2 class="section-heading">A Little Note For You 💌</h2>
+
+            <div class="note-layout">
+              <!-- Left Column: Polaroid + Envelope Trigger -->
+              <div class="note-left">
+                <figure class="polaroid note-polaroid">
+                  <div class="polaroid-img-wrap">
+                    <img id="note-photo-img" src="assets/photos/277.jpg" alt="Tanishka" loading="lazy" />
+                  </div>
+                  <figcaption id="note-photo-cap" class="polaroid-caption">A moment worth keeping</figcaption>
+                </figure>
+
+                <div id="envelope-trigger-wrap" class="envelope-trigger-wrap">
+                  <button id="open-letter-btn" class="envelope-btn" type="button" aria-label="Open letter">
+                    <span class="envelope-icon" aria-hidden="true">✉️</span>
+                    <span class="btn-primary btn-sm">Click Me</span>
+                  </button>
+                  <span class="doodle-bow" aria-hidden="true">🎀</span>
+                </div>
+              </div>
+
+              <!-- Right Column: Torn Parchment Letter -->
+              <div class="note-right">
+                <div class="parchment-header-hearts" aria-hidden="true">
+                  <span>♥</span><span>•</span><span>♥</span><span>•</span><span>♥</span>
+                </div>
+                <div id="parchment-paper" class="parchment-paper">
+                  <div id="letter-locked-hint" class="letter-locked-hint">
+                    <p>Tap the envelope to read my note… 💌</p>
+                  </div>
+                  <div id="letter-content" class="letter-content hidden" aria-live="polite"></div>
+                </div>
+                <div class="note-actions hidden" id="note-actions">
+                  <button id="to-celebration-btn" class="btn-primary" type="button">
+                    Time To Celebrate! 🎂
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 6: THE BIRTHDAY CELEBRATION
+             =============================================================== -->
+        <section id="page-6" class="scrapbook-page" data-page="6" aria-label="The Birthday Celebration">
+          <div class="page-inner page-6-inner">
+            <div class="balloons-row" aria-hidden="true">
+              <span class="balloon b1">🎈</span>
+              <span class="balloon b2">🎈</span>
+              <span class="balloon b3">🎈</span>
+            </div>
+
+            <h2 class="section-heading celebration-heading">Happy Birthday Tanishka! 🎂</h2>
+
+            <div class="celebration-grid">
+              <!-- Floral Photo Frame -->
+              <div class="floral-photo-wrap">
+                <div class="floral-frame">
+                  <img id="celebration-photo-img" src="assets/photos/278.jpg" alt="Tanishka" loading="lazy" />
+                  <span class="flower-corner tl" aria-hidden="true">🌸</span>
+                  <span class="flower-corner tr" aria-hidden="true">🌺</span>
+                  <span class="flower-corner bl" aria-hidden="true">🌷</span>
+                  <span class="flower-corner br" aria-hidden="true">🌸</span>
+                </div>
+              </div>
+
+              <!-- Interactive Birthday Cake + Party Cat -->
+              <div class="cake-and-cat-wrap">
+                <div class="cake-stage">
+                  <div class="candles-row" id="candles-row">
+                    <button class="candle" type="button" aria-label="Blow out candle 1">
+                      <span class="flame"></span>
+                      <span class="wick"></span>
+                      <span class="candle-stick"></span>
+                    </button>
+                    <button class="candle" type="button" aria-label="Blow out candle 2">
+                      <span class="flame"></span>
+                      <span class="wick"></span>
+                      <span class="candle-stick"></span>
+                    </button>
+                    <button class="candle" type="button" aria-label="Blow out candle 3">
+                      <span class="flame"></span>
+                      <span class="wick"></span>
+                      <span class="candle-stick"></span>
+                    </button>
+                  </div>
+                  <div class="cake-body" id="cake-tap-area" role="button" tabindex="0" aria-label="Tap cake to blow out candles">
+                    <div class="cake-icing"></div>
+                    <div class="cake-layer top"></div>
+                    <div class="cake-layer bottom"></div>
+                    <div class="cake-plate"></div>
+                  </div>
+                </div>
+
+                <!-- Cute Cat Wearing a Birthday Hat -->
+                <svg class="party-cat-svg" viewBox="0 0 120 130" aria-hidden="true">
+                  <!-- Party Hat -->
+                  <polygon points="60,6 42,42 78,42" fill="#F4A7B0" stroke="#A0342E" stroke-width="2"/>
+                  <circle cx="60" cy="6" r="4.5" fill="#FFFDF8" stroke="#A0342E" stroke-width="1.5"/>
+                  <line x1="50" y1="26" x2="70" y2="26" stroke="#FFFDF8" stroke-width="2"/>
+                  <!-- Ears -->
+                  <path d="M30 56 L24 30 L48 44 Z" fill="#F4C7A1" stroke="#8B6655" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M90 56 L96 30 L72 44 Z" fill="#F4C7A1" stroke="#8B6655" stroke-width="2.2" stroke-linejoin="round"/>
+                  <!-- Head -->
+                  <ellipse cx="60" cy="74" rx="34" ry="30" fill="#FCEAD7" stroke="#8B6655" stroke-width="2.2"/>
+                  <circle cx="46" cy="70" r="4.5" fill="#3D2B24"/>
+                  <circle cx="74" cy="70" r="4.5" fill="#3D2B24"/>
+                  <circle cx="47.5" cy="68.5" r="1.5" fill="#FFFDF8"/>
+                  <circle cx="75.5" cy="68.5" r="1.5" fill="#FFFDF8"/>
+                  <ellipse cx="38" cy="78" rx="4.5" ry="2.5" fill="#F4A7B0" opacity="0.75"/>
+                  <ellipse cx="82" cy="78" rx="4.5" ry="2.5" fill="#F4A7B0" opacity="0.75"/>
+                  <polygon points="60,78 57,74 63,74" fill="#A0342E"/>
+                  <path d="M54 81 Q60 86 66 81" fill="none" stroke="#8B6655" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="celebration-copy">
+              <p>Today is all about you! ❤️</p>
+              <p>Keep smiling, keep shining and never stop being the wonderful person you are.</p>
+              <p class="make-a-wish" id="make-wish-prompt">Make a wish ✨ — Tap the candles to blow them out!</p>
+            </div>
+
+            <div class="celebration-controls">
+              <button id="blow-candles-btn" class="btn-primary btn-sm" type="button">
+                Blow Out Candles 🌬️
+              </button>
+              <button id="mic-blow-btn" class="btn-secondary btn-sm" type="button">
+                Use Mic to Blow 🎤
+              </button>
+            </div>
+
+            <div id="post-candle-celebration" class="post-candle-celebration hidden">
+              <p class="wish-made-banner">Yay! May every wish come true 🎉✨</p>
+              <button id="to-question-btn" class="btn-primary" type="button">
+                One Last Thing… ❤️
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 7: THE SPECIAL QUESTION
+             =============================================================== -->
+        <section id="page-7" class="scrapbook-page" data-page="7" aria-label="The Special Question">
+          <div class="page-inner page-7-inner">
+            <div class="final-photo-frame">
+              <img id="final-photo-img" src="assets/photos/279.jpg" alt="Tanishka" loading="lazy" />
+            </div>
+
+            <div id="question-content" class="question-content">
+              <p id="q-intro" class="q-intro"></p>
+              <h2 id="q-main" class="q-main"></h2>
+              <p id="q-sub" class="q-sub"></p>
+              <p id="q-closing" class="q-closing"></p>
+
+              <div id="proposal-buttons" class="proposal-buttons">
+                <button id="answer-yes-btn" class="btn-equal btn-yes" type="button">
+                  Yes ❤️, I’d love to
+                </button>
+                <button id="answer-time-btn" class="btn-equal btn-time" type="button">
+                  Mujhe thoda time chahiye 🤍
+                </button>
+              </div>
+            </div>
+
+            <div id="answer-response-box" class="answer-response-box hidden" aria-live="polite">
+              <p id="response-title" class="response-title"></p>
+              <p id="response-body" class="response-body"></p>
+              <p id="response-signoff" class="response-signoff"></p>
+
+              <a
+                id="whatsapp-send-btn"
+                class="btn-primary whatsapp-btn hidden"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Send my answer to Lakshya
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

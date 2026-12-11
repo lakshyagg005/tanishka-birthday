@@ -1221,8 +1221,9 @@
     }
 
     function sendEmailNotification(choice) {
+      const web3Key = (CFG.web3formsKey || "").trim();
       const email = (CFG.notifyEmail || "").trim();
-      if (!email) return;
+      if (!web3Key && !email) return;
 
       const answerText =
         choice === "yes"
@@ -1234,6 +1235,24 @@
         dateStyle: "medium",
         timeStyle: "short",
       });
+
+      if (web3Key) {
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `Tanishka's Birthday Reply: ${answerText}`,
+            from_name: CFG.herName || "Tanishka",
+            Answer: answerText,
+            Time_IST: istTime,
+          }),
+        }).catch(() => {});
+        return;
+      }
 
       fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
         method: "POST",

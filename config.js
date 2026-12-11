@@ -27,7 +27,10 @@ window.BIRTHDAY_CONFIG = {
   // Leave empty ("") to hide the "Send my answer to Lakshya" button completely.
   whatsappNumber: "",
 
-  // Email Notification (Receives Page 7 answer silently via FormSubmit.co)
+  // Email Notification (Receives Page 7 answer silently)
+  // Recommended: Get a free instant key in 5 sec at https://web3forms.com (enter lakshyagg005@gmail.com)
+  // and paste it below. If empty, falls back to FormSubmit.co.
+  web3formsKey: "",
   notifyEmail: "lakshyagg005@gmail.com",
 
   // Cute "13th" Birthday Connection Doodle Note (Page 3)

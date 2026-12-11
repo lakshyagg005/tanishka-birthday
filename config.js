@@ -30,7 +30,7 @@ window.BIRTHDAY_CONFIG = {
   // Email Notification (Receives Page 7 answer silently)
   // Recommended: Get a free instant key in 5 sec at https://web3forms.com (enter lakshyagg005@gmail.com)
   // and paste it below. If empty, falls back to FormSubmit.co.
-  web3formsKey: "",
+  web3formsKey: "7fd38fee-7cf6-442d-9c0c-f306edcc197a",
   notifyEmail: "lakshyagg005@gmail.com",
 
   // Cute "13th" Birthday Connection Doodle Note (Page 3)

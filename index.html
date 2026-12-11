@@ -6,6 +6,11 @@
   <title>A Little Surprise Waiting For You… 🎁✨ | 13 December</title>
   <meta name="description" content="Someone made a tiny little world just for you. Tap to open… 💌" />
   <meta name="theme-color" content="#A0342E" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F3EAD8'/%3E%3Cpath d='M32 50C32 50 12 37 12 23a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 14-20 27-20 27Z' fill='%23A0342E'/%3E%3C/svg%3E"
+  />
 
   <!-- Open Graph / Instagram / WhatsApp Link Preview -->
   <meta property="og:type" content="website" />
@@ -60,8 +65,15 @@
     </span>
   </button>
 
-  <!-- Scrapbook Page Indicator -->
+  <!-- Scrapbook Page Indicator with Back Navigation -->
   <div id="page-indicator" class="page-indicator" aria-live="polite">
+    <button
+      id="page-back-btn"
+      class="page-back-btn hidden"
+      type="button"
+      aria-label="Go to previous page"
+      title="Previous page"
+    >←</button>
     <span id="page-indicator-text">1 / 7</span>
   </div>
 
@@ -320,6 +332,9 @@
                 Next →
               </button>
             </div>
+
+            <!-- Handwritten "13th" Connection Doodle Note -->
+            <aside id="thirteenth-note" class="thirteenth-note" aria-label="Birthday connection note"></aside>
           </div>
         </section>
 

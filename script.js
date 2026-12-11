@@ -537,6 +537,8 @@
       currentPage = targetPage;
       const indicator = document.getElementById("page-indicator-text");
       if (indicator) indicator.textContent = `${currentPage} / ${TOTAL_PAGES}`;
+      const backBtn = document.getElementById("page-back-btn");
+      if (backBtn) backBtn.classList.toggle("hidden", currentPage <= 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
 
       if (targetPage === 5) {
@@ -545,6 +547,17 @@
         AudioEngine.setTargetVolume(0.38);
       }
     }, 220);
+  }
+
+  function initBackButton() {
+    const backBtn = document.getElementById("page-back-btn");
+    if (!backBtn) return;
+    backBtn.addEventListener("click", () => {
+      if (currentPage > 1) {
+        AudioEngine.playSfx("pop");
+        goToPage(currentPage - 1);
+      }
+    });
   }
 
   // ==========================================================================
@@ -733,7 +746,16 @@
     const polaroids = document.getElementById("story-polaroids");
     const dotsWrap = document.getElementById("story-dots");
     const lineDisplay = document.getElementById("story-line-display");
-    const nextBtn = document.getElementById("story-next-btn");
+    const storyNextBtn = document.getElementById("story-next-btn");
+    const thirteenthNote = document.getElementById("thirteenth-note");
+
+    if (thirteenthNote) {
+      if (CFG.thirteenthNote) {
+        thirteenthNote.textContent = CFG.thirteenthNote;
+      } else {
+        thirteenthNote.classList.add("hidden");
+      }
+    }
 
     if (CFG.photos) {
       if (imgMine && CFG.photos.storyMine) {
@@ -776,15 +798,15 @@
         polaroids.classList.toggle("closer", idx >= Math.floor(lines.length / 2));
       }
 
-      if (nextBtn) {
-        nextBtn.textContent = idx >= lines.length - 1 ? "A Few Moments 📸 →" : "Next →";
+      if (storyNextBtn) {
+        storyNextBtn.textContent = idx >= lines.length - 1 ? "A Few Moments 📸 →" : "Next →";
       }
     }
 
     renderLine();
 
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
+    if (storyNextBtn) {
+      storyNextBtn.addEventListener("click", () => {
         AudioEngine.playSfx("pop");
         if (idx < lines.length - 1) {
           idx += 1;
@@ -1198,9 +1220,45 @@
       waBtn.classList.remove("hidden");
     }
 
+    function sendEmailNotification(choice) {
+      const email = (CFG.notifyEmail || "").trim();
+      if (!email) return;
+
+      const answerText =
+        choice === "yes"
+          ? yesCfg.buttonText || "Yes ❤️, I’d love to"
+          : timeCfg.buttonText || "Mujhe thoda time chahiye 🤍";
+
+      const istTime = new Date().toLocaleString("en-IN", {
+        timeZone: CFG.timezone || "Asia/Kolkata",
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
+
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: `Tanishka's Birthday Reply: ${answerText}`,
+          _template: "table",
+          _captcha: "false",
+          From: CFG.herName || "Tanishka",
+          Answer: answerText,
+          Time_IST: istTime,
+        }),
+      }).catch(() => {
+        // Keep UI smooth and silent even if offline or blocked
+      });
+    }
+
     function showResponse(choice) {
       if (buttonsWrap) buttonsWrap.classList.add("hidden");
       if (responseBox) responseBox.classList.remove("hidden");
+
+      sendEmailNotification(choice);
 
       if (choice === "yes") {
         if (resTitle) resTitle.textContent = yesCfg.title || "";
@@ -1261,6 +1319,7 @@
     AudioEngine.preload();
     preloadAllPhotos();
     initCountdown();
+    initBackButton();
     initEasterEgg();
     initPage1();
     initPage2();

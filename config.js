@@ -27,6 +27,12 @@ window.BIRTHDAY_CONFIG = {
   // Leave empty ("") to hide the "Send my answer to Lakshya" button completely.
   whatsappNumber: "",
 
+  // Email Notification (Receives Page 7 answer silently via FormSubmit.co)
+  notifyEmail: "lakshyagg005@gmail.com",
+
+  // Cute "13th" Birthday Connection Doodle Note (Page 3)
+  thirteenthNote: "Funny how both our birthdays fall on the 13th ✨",
+
   // Music Configuration
   musicPath: "assets/music/Satranga_320_KoshalWorld_Com_.mp3",
   musicStartSeconds: 0,

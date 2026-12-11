@@ -168,21 +168,49 @@ html, body {
   to { height: 12px; }
 }
 
-/* Page Indicator */
+/* Page Indicator & Back Navigation */
 .page-indicator {
   position: fixed;
-  top: 14px;
-  left: 14px;
+  top: 12px;
+  left: 12px;
   z-index: 100;
-  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 253, 248, 0.9);
+  background: rgba(255, 253, 248, 0.92);
   border: 1.5px solid rgba(139, 102, 85, 0.4);
   color: var(--brown);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   box-shadow: 0 3px 10px rgba(62, 44, 37, 0.08);
+}
+
+.page-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--red);
+  background: var(--warm-white);
+  color: var(--red);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.page-back-btn:hover,
+.page-back-btn:focus-visible {
+  background: var(--pink-soft);
+  transform: translateX(-1px);
+  outline: none;
 }
 
 /* ============================================================================
@@ -994,6 +1022,21 @@ html, body {
   line-height: 1.5;
   color: var(--ink);
   transition: opacity 0.28s ease;
+}
+
+.thirteenth-note {
+  position: relative;
+  display: inline-block;
+  margin-top: 2px;
+  padding: 8px 16px;
+  background: #FFF6DA;
+  border: 1.5px dashed rgba(160, 52, 46, 0.45);
+  border-radius: 10px 14px 10px 12px;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--red);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 4px 12px rgba(62, 44, 37, 0.08);
 }
 
 /* ============================================================================
